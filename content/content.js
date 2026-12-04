@@ -201,7 +201,7 @@ window.SITE = {
       storyTitle: "From missed calls to a kitchen panel.",
       story: [
         { label: "The problem", text: "In the dataset I built for a small pizzeria, 196 calls and WhatsApp messages went unanswered in four weeks: about €4,400 of lost revenue. At peak hours, messages waited 15 to 20 minutes." },
-        { label: "First proof", text: "An n8n proof of concept turned one WhatsApp message into a priced order. LangSmith tracing measured the cost and found three real failures: the AI promised delivery times nobody gave it, its output format was unstable, and it confirmed a delivery without an address." },
+        { label: "First proof", text: "An n8n proof of concept turned one WhatsApp message into a priced order. LangSmith tracing measured the cost and found three real failures: the AI promised delivery times nobody gave it, its output format was unstable, and it confirmed a delivery without an address.", image: "img/pizzeria/pizza-n8n-poc.webp", caption: "The n8n proof of concept: message in, the LLM reads it, a code node calculates the total." },
         { label: "The key decision", text: "The AI only reads the message. Code takes the prices from the owner's menu, checks what is missing and writes the reply. A person in the kitchen accepts or rejects every order." },
         { label: "Real WhatsApp", text: "Meta for Developers was blocked on my network, so I moved to the Twilio WhatsApp sandbox and worked around its trial limits step by step." },
         { label: "Human in the loop", text: "Instead of kitchen messages on WhatsApp, I built a PIN-protected kitchen panel: accept or reject each order, switch the shop open or closed, and a \"very busy\" switch that keeps the bot taking orders while it tells customers the longer waiting time." },
@@ -274,6 +274,10 @@ window.SITE = {
       outcome: [
         "A working MVP: orders on WhatsApp in German and English, memory across several messages, a summary with the total before the customer confirms, and a kitchen panel where staff accept or reject each order.",
         "With a real shop, the next step is a 4-week pilot that measures how many lost customers really come back through WhatsApp: the biggest unknown in the business case."
+      ],
+      visuals: [
+        { file: "img/pizzeria/pizza-langsmith-traces.webp", caption: "LangSmith tracing of the first synthetic orders, in German and English." },
+        { file: "img/pizzeria/pizza-langsmith-cost.webp", caption: "One traced order: 353 tokens, 2.36 seconds and about $0.0001 with GPT-4o-mini." }
       ],
       demonstrates: ["Full AI consulting cycle", "Deterministic logic around an LLM", "Human-in-the-loop design", "Cost and ROI thinking", "EU AI Act and GDPR awareness"],
       links: [

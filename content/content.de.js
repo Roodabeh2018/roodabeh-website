@@ -2,6 +2,9 @@
    If a sentence in content.js is changed and has no entry here, the English text is shown. */
 window.SITE_DE = {
 /* WhatsApp Order Assistant and PeaceLens (Dec 2026) */
+"The n8n proof of concept: message in, the LLM reads it, a code node calculates the total.": "Der n8n-Proof-of-Concept: Nachricht rein, das LLM liest sie, ein Code-Knoten berechnet die Summe.",
+"LangSmith tracing of the first synthetic orders, in German and English.": "LangSmith-Tracing der ersten synthetischen Bestellungen, auf Deutsch und Englisch.",
+"One traced order: 353 tokens, 2.36 seconds and about $0.0001 with GPT-4o-mini.": "Eine nachverfolgte Bestellung: 353 Tokens, 2,36 Sekunden und rund 0,0001 $ mit GPT-4o-mini.",
 "Gastronomy · Conversational AI": "Gastronomie · Conversational AI",
 "WhatsApp Order Assistant": "WhatsApp-Bestellassistent",
 "An AI assistant that takes pizza orders on WhatsApp at peak hours, while code sets every price and a person in the kitchen accepts every order.": "Ein KI-Assistent, der in Stoßzeiten Pizzabestellungen über WhatsApp annimmt. Jeden Preis setzt der Code, und jede Bestellung nimmt ein Mensch in der Küche an.",
