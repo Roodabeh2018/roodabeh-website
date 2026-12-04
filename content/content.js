@@ -99,7 +99,7 @@ window.SITE = {
       "M.Sc. Mechatronics Engineering, Azad University, Qazvin (2011–2014). Research: mobile robot path planning with RRT* in MATLAB, published in IJISA 2015",
       "B.Sc. Computer Science, Payame-Noor University (2005–2010)",
       "Microsoft AI Product Manager Professional Certificate (Coursera), in progress",
-      "AI Consulting & Integration Bootcamp, Ironhack (October to December 2026, until 4 December, ongoing)",
+      "AI Consulting & Integration Bootcamp, Ironhack (October to December 2026)",
       "Enterprise Product Management Fundamentals (certificate)",
       "Foundations of User Experience (UX) Design (certificate)",
       "DCitizens Summer School (EU Horizon Twinning), participatory design & design justice, Lisbon (2024)"
@@ -169,6 +169,179 @@ window.SITE = {
       subtitle: "An n8n agent that turns a job ad and a CV into an interview brief, and removes every claim it cannot trace.",
       role: "AI-native Product Manager & builder",
       cardOutcome: "A 9-part interview brief in about 4 minutes, with every claim checked against the CV or a source before the user sees it.",
+      locked: false
+    },
+    /* ================================================================
+       WHATSAPP ORDER ASSISTANT (pizzeria, Ironhack capstone)
+       ================================================================ */
+    {
+      slug: "whatsapp-order-assistant",
+      tags: ["n8n", "WhatsApp", "Human-in-the-loop", "LangSmith"],
+      industry: "Gastronomy · Conversational AI",
+      cardImage: "img/pizzeria/card-pizzeria.webp",
+      cover: "img/pizzeria/cover-pizzeria.webp",
+      track: ["product"],
+      title: "WhatsApp Order Assistant",
+      subtitle: "An AI assistant that takes pizza orders on WhatsApp at peak hours, while code sets every price and a person in the kitchen accepts every order.",
+      role: "AI-native Product Manager & builder",
+      context: "Ironhack AI Consulting & Integration Bootcamp · capstone · AI consulting case for a small pizzeria",
+      timeline: "November to December 2026",
+      methods: ["Sector research", "Tableau", "n8n", "GPT-4o-mini", "LangSmith", "Twilio WhatsApp", "Google Sheets", "EU AI Act & GDPR"],
+      status: "Working MVP on real WhatsApp (Twilio sandbox), tested with synthetic data",
+      cardOutcome: "About $0.0001 of AI cost per order and an estimated break-even in about 3 months. Code sets every price; the kitchen accepts every order.",
+      privacyNote: "All data in this project is synthetic. The numbers on lost orders and revenue come from a generated dataset, not from a real shop.",
+      glance: {
+        challenge:
+          "At peak hours a small pizzeria cannot answer the phone and WhatsApp at the same time, so customers give up and order somewhere else.",
+        contribution:
+          "I took it through the full consulting cycle: sector research, use cases, dashboard, proof of concept, monitoring, business case, EU AI Act and GDPR documentation, and the working MVP.",
+        outcome:
+          "A working order assistant on real WhatsApp with a kitchen panel, and a business case that pays back within the first year even in the conservative scenario."
+      },
+      storyTitle: "From missed calls to a kitchen panel.",
+      story: [
+        { label: "The problem", text: "In the dataset I built for a small pizzeria, 196 calls and WhatsApp messages went unanswered in four weeks: about €4,400 of lost revenue. At peak hours, messages waited 15 to 20 minutes." },
+        { label: "First proof", text: "An n8n proof of concept turned one WhatsApp message into a priced order. LangSmith tracing measured the cost and found three real failures: the AI promised delivery times nobody gave it, its output format was unstable, and it confirmed a delivery without an address." },
+        { label: "The key decision", text: "The AI only reads the message. Code takes the prices from the owner's menu, checks what is missing and writes the reply. A person in the kitchen accepts or rejects every order." },
+        { label: "Real WhatsApp", text: "Meta for Developers was blocked on my network, so I moved to the Twilio WhatsApp sandbox and worked around its trial limits step by step." },
+        { label: "Human in the loop", text: "Instead of kitchen messages on WhatsApp, I built a PIN-protected kitchen panel: accept or reject each order, switch the shop open or closed, and a \"very busy\" switch that keeps the bot taking orders while it tells customers the longer waiting time." },
+        { label: "Never silent", text: "When the shop is closed, the bot says when it opens and takes pre-orders for later. When something breaks, it apologises and gives the shop's phone number." }
+      ],
+      problem: [
+        "Small restaurants lose orders exactly when they are busiest: the phone rings while everyone is cooking, and WhatsApp messages wait.",
+        "The owner wants help, but not a black box. Any AI here has to be cheap, easy to control and never wrong about prices."
+      ],
+      decisions: [
+        {
+          title: "AI reads, code decides",
+          situation: "In the first tests the AI invented promises and returned output other systems could not read reliably.",
+          evidence: "3 failure types found in LangSmith traces of the first synthetic orders.",
+          decision: "The AI only extracts items, quantities, pickup or delivery, time and address. Prices, totals, missing information and every reply come from code.",
+          why: "A wrong price or a made-up promise costs the shop money and trust.",
+          basis: "validated"
+        },
+        {
+          title: "A person accepts every order",
+          situation: "A misread order means a wasted pizza or an angry customer.",
+          decision: "Every order lands on the kitchen panel and waits for accept or reject. Staff can take over any chat themselves.",
+          why: "Mistakes are caught before cooking, and the shop stays in control."
+        },
+        {
+          title: "A busy switch instead of an off switch",
+          situation: "When the kitchen is overloaded, switching the bot off would mean lost orders again.",
+          decision: "A \"very busy\" switch keeps the bot on, tells customers the current waiting time and offers ordering for later.",
+          why: "The shop never goes silent, which was the original problem."
+        }
+      ],
+      chapters: [
+        {
+          label: "AI boundary",
+          title: "What the AI does, and what it never does.",
+          blocks: [
+            {
+              type: "ai",
+              deterministic: { label: "Code", role: "Decides", items: ["Prices and totals from the menu sheet only", "Unknown items, missing address and the confirmation step", "Every reply to the customer, from fixed German and English templates"] },
+              generative: { label: "AI (GPT-4o-mini)", role: "Reads", items: ["Items and quantities", "Pickup or delivery, time and address", "Intent and language"] },
+              rule: "The AI never sets a price, never makes a promise and never answers allergen questions.",
+              human: ["The kitchen accepts or rejects every order", "Staff can take over any chat", "The owner edits menu, prices and opening hours"]
+            }
+          ]
+        },
+        {
+          label: "Challenges & solutions",
+          title: "What broke, and what I changed.",
+          blocks: [
+            {
+              type: "list",
+              style: "check",
+              items: [
+                "Meta for Developers was blocked on my network: I switched to the Twilio WhatsApp sandbox.",
+                "The new Twilio trial locks the sandbox webhook: I first read messages by polling the Twilio API every minute.",
+                "The trial blocks free-text replies through the API: the bot answers inside the webhook response instead.",
+                "WhatsApp's 24-hour rule means messages the shop starts, like \"order accepted\", need paid, Meta-approved templates: this goes into the client's budget and timeline.",
+                "The structured output parser was unreliable: the AI only extracts, code decides, and the saved draft is kept when the AI misses items.",
+                "A duplicated prompt doubled the AI cost: a reminder to check the cost per order, not only the output."
+              ]
+            }
+          ]
+        }
+      ],
+      evidence: [
+        { value: "~$0.0001", label: "AI cost per order", note: "Measured in LangSmith: 353 tokens, 2.4 seconds, GPT-4o-mini", status: "validated" },
+        { value: "3", label: "AI failure types found and designed out", note: "Invented promises, unstable output, missing address", status: "validated" },
+        { value: "~3 months", label: "Break-even, expected case", note: "Business case on synthetic data at market price; about 6.6 months in the conservative case", status: "estimated" }
+      ],
+      outcome: [
+        "A working MVP: orders on WhatsApp in German and English, memory across several messages, a summary with the total before the customer confirms, and a kitchen panel where staff accept or reject each order.",
+        "With a real shop, the next step is a 4-week pilot that measures how many lost customers really come back through WhatsApp: the biggest unknown in the business case."
+      ],
+      demonstrates: ["Full AI consulting cycle", "Deterministic logic around an LLM", "Human-in-the-loop design", "Cost and ROI thinking", "EU AI Act and GDPR awareness"],
+      links: [
+        { label: "GitHub repository", url: "https://github.com/Roodabeh2018/capstone-roodabeh-seif" },
+        { label: "Tableau dashboard", url: "https://public.tableau.com/views/PizzeriaDashboard_17961165961110/PizzeriaDashboard" }
+      ],
+      locked: false
+    },
+    /* ================================================================
+       PEACELENS
+       ================================================================ */
+    {
+      slug: "peacelens",
+      tags: ["Multi-agent AI", "Discovery", "Responsible AI"],
+      industry: "HR Tech · Workplace mediation",
+      cardImage: "img/peacelens/card-peacelens.webp",
+      cover: "img/peacelens/cover-peacelens.webp",
+      track: ["product"],
+      title: "PeaceLens",
+      subtitle: "An AI assistant that helps mediators prepare workplace conflict sessions by separating what happened from how each side read it.",
+      role: "AI-native Product Manager · self-initiated",
+      context: "Self-initiated product, started during the Ironhack AI Consulting & Integration Bootcamp",
+      status: "In validation with workplace mediators",
+      cardOutcome: "In validation: next step is interviews with workplace mediators, before building further.",
+      glance: {
+        challenge:
+          "Before a mediation, each side's story mixes what happened with how they read it. The mediator has to untangle both before the first session.",
+        contribution:
+          "I defined the problem, the product concept and the roles of the agents, and decided where the psychology behind it shows and where it stays backstage.",
+        outcome:
+          "A product concept with a clear first market, workplace mediation, and a validation plan with mediators."
+      },
+      problem: [
+        "In a workplace conflict, people rarely describe only what happened. They describe what it meant to them, and both are mixed in one story.",
+        "A mediator has to keep the two narratives apart, find what both sides can agree happened, and prepare questions that open the conversation instead of hardening positions."
+      ],
+      chapters: [
+        {
+          label: "How it works",
+          title: "Three steps before the first session.",
+          blocks: [
+            {
+              type: "journey",
+              steps: [
+                { title: "Separate narratives", text: "Each side's account is kept apart, so neither story colours the other." },
+                { title: "What happened vs. how it was read", text: "Statements are sorted into observations and interpretations." },
+                { title: "Reflective questions", text: "The mediator gets questions that invite each person to look at their own reading of the situation." }
+              ]
+            }
+          ]
+        }
+      ],
+      decisions: [
+        {
+          title: "Psychology backstage",
+          situation: "The concept draws on Jungian ideas about how people read conflict.",
+          decision: "These concepts stay out of the interface. They only shape the reflective questions."
+        },
+        {
+          title: "Workplace mediation first",
+          situation: "The same idea could serve couples and personal reflection too.",
+          decision: "Start with workplace mediation. A relationship version and an inner peace version come later."
+        }
+      ],
+      outcome: [
+        "Next, I am contacting workplace mediators to test the idea with my validation questions. Their answers will decide which types of conflict and contradiction PeaceLens should recognise first, and which solutions it should offer."
+      ],
+      demonstrates: ["Problem framing in a sensitive domain", "Responsible AI boundaries", "Validation before building"],
       locked: false
     },
     /* ================================================================
@@ -1102,7 +1275,7 @@ window.SITE = {
      Remove an item to hide it; an item without a matching logo shows as text. */
   /* Homepage order: these case studies show first; every other published
      project appears below under "More work". Use the project slugs. */
-  featured: ["ai-governance-copilot", "crosscomits", "retune", "interview-prep-agent", "brainbite", "dara", "ghesse-khaneh", "bo-app", "nebula", "surveillance-beyond-borders"],
+  featured: ["ai-governance-copilot", "whatsapp-order-assistant", "peacelens", "crosscomits", "retune", "interview-prep-agent", "brainbite", "dara", "ghesse-khaneh", "bo-app", "nebula", "surveillance-beyond-borders"],
 
   partners: {
     label: "Projects, partners and funders I've worked with",
