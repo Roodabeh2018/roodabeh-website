@@ -2,6 +2,7 @@
    If a sentence in content.js is changed and has no entry here, the English text is shown. */
 window.SITE_DE = {
 /* WhatsApp Order Assistant and PeaceLens (Dec 2026) */
+"Tableau dashboard on the synthetic data: 75% of lost contacts happen between 18:00 and 21:00, and Friday plus Saturday make up 47% of all losses.": "Tableau-Dashboard auf den synthetischen Daten: 75 % der verlorenen Kontakte entstehen zwischen 18:00 und 21:00 Uhr, und Freitag und Samstag machen 47 % aller Verluste aus.",
 "The n8n proof of concept: message in, the LLM reads it, a code node calculates the total.": "Der n8n-Proof-of-Concept: Nachricht rein, das LLM liest sie, ein Code-Knoten berechnet die Summe.",
 "LangSmith tracing of the first synthetic orders, in German and English.": "LangSmith-Tracing der ersten synthetischen Bestellungen, auf Deutsch und Englisch.",
 "One traced order: 353 tokens, 2.36 seconds and about $0.0001 with GPT-4o-mini.": "Eine nachverfolgte Bestellung: 353 Tokens, 2,36 Sekunden und rund 0,0001 $ mit GPT-4o-mini.",

@@ -200,7 +200,7 @@ window.SITE = {
       },
       storyTitle: "From missed calls to a kitchen panel.",
       story: [
-        { label: "The problem", text: "In the dataset I built for a small pizzeria, 196 calls and WhatsApp messages went unanswered in four weeks: about €4,400 of lost revenue. At peak hours, messages waited 15 to 20 minutes." },
+        { label: "The problem", text: "In the dataset I built for a small pizzeria, 196 calls and WhatsApp messages went unanswered in four weeks: about €4,400 of lost revenue. At peak hours, messages waited 15 to 20 minutes.", image: "img/pizzeria/pizza-tableau-dashboard.webp", caption: "Tableau dashboard on the synthetic data: 75% of lost contacts happen between 18:00 and 21:00, and Friday plus Saturday make up 47% of all losses." },
         { label: "First proof", text: "An n8n proof of concept turned one WhatsApp message into a priced order. LangSmith tracing measured the cost and found three real failures: the AI promised delivery times nobody gave it, its output format was unstable, and it confirmed a delivery without an address.", image: "img/pizzeria/pizza-n8n-poc.webp", caption: "The n8n proof of concept: message in, the LLM reads it, a code node calculates the total." },
         { label: "The key decision", text: "The AI only reads the message. Code takes the prices from the owner's menu, checks what is missing and writes the reply. A person in the kitchen accepts or rejects every order." },
         { label: "Real WhatsApp", text: "Meta for Developers was blocked on my network, so I moved to the Twilio WhatsApp sandbox and worked around its trial limits step by step." },
